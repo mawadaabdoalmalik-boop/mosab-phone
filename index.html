@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تلفون مصعب مبارك - قصة خيالية</title>
+<style>
+body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:Arial}
+.phone{width:380px;height:700px;background:#000;border-radius:40px;border:8px solid #333;overflow:hidden;position:relative}
+.screen{width:100%;height:100%;background:#f0f2f5;position:relative;overflow:auto}
+.top{font-size:12px;text-align:center;padding:8px;background:#075e54;color:white;position:sticky;top:0}
+.disclaimer{background:#ffcc00;text-align:center;font-size:12px;padding:6px;font-weight:bold}
+.lock{height:85%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#1a1a2e,#16213e);color:white;text-align:center;padding:20px}
+.lock h1{font-size:50px;margin:0}
+.btn{background:#25d366;color:white;border:none;padding:12px 25px;border-radius:20px;font-size:16px;cursor:pointer;margin-top:20px}
+.chat-list{padding:10px}
+.chat{background:white;padding:12px;margin-bottom:8px;border-radius:10px;cursor:pointer}
+.chat b{color:#075e54}
+.messages{display:none;padding:15px;background:#ece5dd;min-height:80%}
+.msg{background:white;padding:10px;border-radius:10px;margin-bottom:10px;max-width:85%}
+.msg img{width:100%;border-radius:10px;margin-top:8px}
+.msg span{font-size:11px;color:#888}
+.back{background:#075e54;color:white;border:none;padding:10px;width:100%;cursor:pointer}
+.gallery{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gallery img{width:48%;border-radius:10px;height:100px;object-fit:cover}
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+<div class="disclaimer">⚠️ هذه قصة خيالية تفاعلية من نسج الخيال</div>
+<div class="top">📱 هاتف مصعب مبارك</div>
+<div id="lock" class="lock">
+<h1>11:11</h1>
+<p>تم العثور على هاتف مصعب مبارك</p>
+<p>صاحب شركات - شخص طموح</p>
+<button class="btn" onclick="openPhone()">افتح الهاتف لاكتشاف ذكرياته 👆</button>
+</div>
+<div id="chats" class="chat-list" style="display:none">
+<h3>واتساب - مصعب مبارك</h3>
+<div class="chat" onclick="openGroup('شركات')"><b>💼 قروب الشركات</b><br>أحمد: مصعب ده زول ما ساهل...</div>
+<div class="chat" onclick="openGroup('جيش كلاسك')"><b>🪖 جيش كلاسك</b><br>خالد: وين مصعب يا جماعة؟</div>
+<div class="chat" onclick="openGroup('قولدن')"><b>✨ قولدن</b><br>سارة: مصعب دايما طموحو عالي</div>
+<div class="chat" onclick="openGroup('شباب اربجي')"><b>🔥 شباب اربجي</b><br>عمر: الزول ده رهيب عديل</div>
+<div class="chat" onclick="openGroup('مكنات المنيرة')"><b>⚙️ مكنات المنيرة</b><br>منى: مصعب علمنا يعني شنو طموح</div>
+<div class="chat" onclick="openGroup('شركتي الفي المانيا')"><b>🇩🇪 شركتي الفي المانيا</b><br>يوسف: مصعب ظبط فرع ألمانيا خلاص...</div>
+<div class="chat" onclick="openGroup('شركة البترول في مدني')"><b>⛽ شركة البترول في مدني</b><br>المهندس علي: شغل مدني ماشي زي الفل...</div>
+<h3>📸 ذكريات مصعب</h3>
+<div class="gallery">
+<img src="https://via.placeholder.com/300x200?text=ذكريات+مصعب+1" alt="ذكريات">
+<img src="https://via.placeholder.com/300x200?text=ذكريات+مصعب+2" alt="ذكريات">
+</div>
+<p style="text-align:center;color:#777">📞 مكالمات فائتة: 18 مكالمة - الناس بتفتش على مصعب</p>
+</div>
+<div id="msgs" class="messages">
+<button class="back" onclick="back()">⬅ رجوع للقروبات</button>
+<h3 id="gname"></h3>
+<div id="mbox"></div>
+</div>
+</div></div>
+<script>
+function openPhone(){document.getElementById('lock').style.display='none';document.getElementById('chats').style.display='block';}
+function back(){document.getElementById('msgs').style.display='none';document.getElementById('chats').style.display='block';}
+let data={
+'شركات':[['أحمد','مصعب ده زول رهيب والله، أي مشروع بيدخل فيهو بينجح'],['لينا','طموحو ما بيقيف']],
+'جيش كلاسك':[['خالد','يا جماعة مصعب وين؟ فقدناه عديل'],['يوسف','الزول ده قلبو قوي']],
+'قولدن':[['سارة','مصعب علمنا إنو الطموح ما عندو سقف']],
+'شباب اربجي':[['عمر','مصعب ده مكنة عديل']],
+'مكنات المنيرة':[['منى','مصعب دايما بيقول: الحلم بيبقى حقيقة']],
+'شركتي الفي المانيا':[['يوسف','يا جماعة فرع ألمانيا اتفتح خلاص، مصعب ظبط كل شي'],['أحمد','الزول ده من السودان وصل ألمانيا وعمل شركة، ده ما ساهل'],['يوسف','قال بكرة حيرسل لينا صور المكتب الجديد']],
+'شركة البترول في مدني':[['المهندس علي','شغل البترول في مدني ماشي زي الفل بسبب مصعب'],['سارة','مصعب كان بيحلم يعمل حاجة كبيرة في مدني، وعملها'],['علي','أي زول في مدني بيعرف مصعب وبيعرف إنو زول رهيب']]
+};
+function openGroup(name){
+http://document.getElementById('chats').style.display='none';
+http://document.getElementById('msgs').style.display='block';
+http://document.getElementById('gname').innerText='قروب '+name;
+let html='';
+data[name].forEach(m=>{
+html+=`<div class="msg"><b>${m[0]}</b><br>${m[1]}<br><span>الآن</span></div>`;
+});
+http://document.getElementById('mbox').innerHTML=html;
+}
+</script>
+</body>
+                                                 </html>
